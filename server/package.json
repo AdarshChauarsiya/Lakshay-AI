@@ -1,0 +1,33 @@
+{
+  "name": "lakshya-ai-server",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "seed": "node src/seed.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "compression": "^1.8.2",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "mammoth": "^1.13.1",
+    "mongoose": "^9.14.1",
+    "morgan": "^1.12.1",
+    "multer": "^2.5.0",
+    "pdf-parse": "^2.4.5",
+    "zod": "^4.6.7"
+  },
+  "optionalDependencies": {
+    "mongodb-memory-server": "^12.1.0"
+  }
+}

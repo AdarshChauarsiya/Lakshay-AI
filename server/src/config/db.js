@@ -1,0 +1,23 @@
+import mongoose from 'mongoose';
+import { env } from './env.js';
+
+let memoryServer;
+
+export async function connectDB() {
+  let uri = env.mongoUri;
+  if (!uri) {
+    if (env.isProd) throw new Error('MONGO_URI is required in production');
+    const { MongoMemoryServer } = await import('mongodb-memory-server');
+    memoryServer = await MongoMemoryServer.create();
+    uri = memoryServer.getUri('lakshya');
+    console.log('⚠️  MONGO_URI not set — using in-memory MongoDB (data resets on restart)');
+  }
+  await mongoose.connect(uri);
+  console.log('✅ MongoDB connected');
+  return { inMemory: Boolean(memoryServer) };
+}
+
+export async function disconnectDB() {
+  await mongoose.disconnect();
+  if (memoryServer) await memoryServer.stop();
+}
